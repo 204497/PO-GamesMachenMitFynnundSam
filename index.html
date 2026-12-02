@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rare Find</title>
+  <link rel="stylesheet" href="style.css?v=6">
+</head>
+<body>
+  <!-- THE WORLD: a tall picture of the underground. The camera moves it up as you dig. -->
+  <div id="world">
+    <div id="world-inner">
+      <div id="tunnel"></div>
+      <div id="drill">
+        <div class="drill-body"><span class="lamp"></span></div>
+        <div class="drill-bit"></div>
+      </div>
+    </div>
+  </div>
+  <div id="darkness"></div>
+  <div id="particles"></div>
+
+  <!-- HUD: depth meter + layer name, always visible -->
+  <div id="hud">
+    <div id="depth">0 m</div>
+    <div id="layer-name">Surface</div>
+  </div>
+  <div id="layer-toast"></div>
+
+  <!-- UI PANELS -->
+  <div id="ui">
+    <section id="screen-start" class="screen active">
+      <h1>💎 Rare Find</h1>
+      <p class="tagline">Everyone knows the obvious answer.<br>Dig deeper for the rare one.</p>
+      <ul class="rules">
+        <li>7 prompts, <b>25 seconds</b> each, one answer per prompt.</li>
+        <li>The <b>rarer</b> your correct answer, the deeper you drill.</li>
+        <li>Wrong answer? You hit a rock, but you can <b>try again</b> until time runs out.</li>
+      </ul>
+      <div class="tiers" id="tier-legend"></div>
+      <label class="toggle">
+        <input type="checkbox" id="learn-toggle" checked>
+        <span>📚 <b>Learn mode</b>: show a fun fact after every answer</span>
+      </label>
+      <div class="streak-box">
+        <div class="streak-main">
+          <span class="flame">🔥</span>
+          <div>
+            <div><b id="streak-count">0</b> day streak</div>
+            <div class="streak-best" id="streak-best">Best streak: 0</div>
+          </div>
+        </div>
+        <div class="week" id="week"></div>
+        <div class="streak-hint" id="streak-hint"></div>
+      </div>
+      <button id="btn-daily" class="primary">Daily dig</button>
+      <button id="btn-practice">Practice (random)</button>
+      <p class="stats" id="stats"></p>
+      <div id="suggest-box" class="suggest-box hidden">
+        <span>📬 <span id="suggest-count"></span></span>
+        <div>
+          <button id="btn-copy-suggest" class="small">Copy list</button>
+          <button id="btn-clear-suggest" class="small">Clear</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen">
+      <div class="topbar">
+        <span id="progress">1 / 7</span>
+        <span id="score">0 pts</span>
+      </div>
+      <div class="timer"><div id="timer-bar"></div></div>
+      <h2 id="prompt">Prompt</h2>
+      <form id="answer-form" autocomplete="off">
+        <input id="answer-input" type="text" placeholder="Type your answer…" autocomplete="off" spellcheck="false">
+        <button type="submit" class="primary">Dig</button>
+      </form>
+      <div id="feedback" class="feedback"></div>
+      <div id="tries" class="tries"></div>
+      <button id="btn-skip" class="link">Give up on this one ⏭️</button>
+      <div id="fact-card" class="fact-card hidden">
+        <div class="fact-title" id="fact-title"></div>
+        <div id="fact-text"></div>
+        <button id="btn-next" class="primary">Next ↓</button>
+      </div>
+    </section>
+
+    <section id="screen-results" class="screen">
+      <h2>Results</h2>
+      <p class="final" id="final-score"></p>
+      <p class="final-depth" id="final-depth"></p>
+      <p class="streak-message" id="streak-message"></p>
+      <p class="share-line" id="share-line"></p>
+      <div id="results-list"></div>
+      <button id="btn-share" class="primary">Copy result</button>
+      <button id="btn-home">Back to the surface</button>
+    </section>
+  </div>
+
+  <script src="questions.js?v=6"></script>
+  <script src="game.js?v=6"></script>
+</body>
+</html>
